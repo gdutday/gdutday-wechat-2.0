@@ -1,7 +1,7 @@
 <template>
   <view class="benefits">
     <Ztl>
-      <template v-slot:navName>官方羊毛</template>
+      <template v-slot:navName>福利羊毛</template>
     </Ztl>
     <view class="tabs">
       <button

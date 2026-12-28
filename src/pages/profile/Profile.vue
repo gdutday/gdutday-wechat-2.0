@@ -103,7 +103,7 @@ export default {
 		},
 		{
 			icon: 'benefits',
-			text: '官方羊毛',
+			text: '福利羊毛',
 			operation: () => {
 				reportBenefit('entry_click', 'profile')
 				uni.navigateTo({ url: 'My/Benefits' })
