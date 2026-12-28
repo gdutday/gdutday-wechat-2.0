@@ -14,13 +14,13 @@
 | tab_show | 活动标识 | 福利页首次渲染完成，每个显示的标签各一次 |
 | tab_click | 活动标识 | 手动点击标签，包括重复点当前标签 |
 | content_show | 活动标识 | 默认选中或切换至该活动，重复点击当前标签不增加。表示面板展示，不保证图片加载成功 |
-| poster_click | 活动标识 | 点击海报尝试放大 |
+| poster_longpress | 活动标识 | 长按海报，不代表保存成功 |
 | claim_click | 活动标识 | 点击直达领券按钮，表示跳转意向，不代表领取或下单成功 |
 
 活动标识为支付宝红包 `alipay`、滴滴打车券 `didi`、外卖券包 `takeaway`。外卖未配置时不展示、不上报。只配海报时没有直达按钮。所有标签同屏，因此同版本各标签的 tab_show 应接近一致。看实际打开哪个活动用 content_show。比较点击率建议按同一时间段、同一 tab 计算 tab_click 人数 ÷ tab_show 人数，避免重复点击放大结果。
 
 ## 验收样例
 
-从「我的」打开福利页，点滴滴两次，点海报放大并返回。当前两张海报配置下，预期入口曝光和点击各 1 次，两个标签的 tab_show 各 1 次，支付宝和滴滴 content_show 各 1 次，滴滴 tab_click 2 次、poster_click 1 次。返回预览前的页面不会重复计算首次曝光。
+从「我的」打开福利页，点滴滴两次，长按海报一次并关闭菜单。当前两张海报配置下，预期入口曝光和点击各 1 次，两个标签的 tab_show 各 1 次，支付宝和滴滴 content_show 各 1 次，滴滴 tab_click 2 次、poster_longpress 1 次。关闭菜单不会重复计算首次曝光。
 
 前端只向 [wx.reportEvent](https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.reportEvent.html) 传上述两个枚举字段。未提供该接口的客户端跳过统计。微信统计不能确认跨平台成交，订单与佣金需核对推广平台报表。

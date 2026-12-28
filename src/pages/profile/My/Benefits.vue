@@ -20,10 +20,11 @@
       class="poster"
       :src="currentOffer.image"
       mode="aspectFit"
-      :aria-label="currentOffer.name + '，点击放大'"
-      @tap="preview"
+      :aria-label="currentOffer.name + '，长按可保存'"
+      :show-menu-by-longpress="true"
+      @longpress="onPosterLongPress"
     />
-    <view v-if="currentOffer.image" class="tip">点击海报可放大</view>
+    <view v-if="currentOffer.image" class="tip">长按海报可保存图片</view>
     <view v-if="currentOffer.appId" class="coupon-action">
       <button class="claim" @tap="openCoupon">去美团领外卖券</button>
     </view>
@@ -75,7 +76,7 @@ export default {
     return { offers, activeIndex: 0 }
   },
   onReady() {
-    // 所有已配置的标签同屏展示。预览图片、从其他小程序返回不重复计数。
+    // 所有已配置的标签同屏展示。从其他小程序返回不重复计数。
     this.offers.forEach(offer => reportBenefit('tab_show', offer.id))
     reportBenefit('content_show', this.currentOffer.id)
   },
@@ -106,9 +107,8 @@ export default {
         },
       })
     },
-    preview() {
-      reportBenefit('poster_click', this.currentOffer.id)
-      uni.previewImage({ urls: [this.currentOffer.image] })
+    onPosterLongPress() {
+      reportBenefit('poster_longpress', this.currentOffer.id)
     },
   },
 }
