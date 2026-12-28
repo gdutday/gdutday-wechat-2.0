@@ -14,7 +14,6 @@
 								:src="'/static/my_index/' + item.icon + '.png'" mode="" />
 							<text>{{ item.text }}</text>
 						</view>
-						<text v-if="item.hint" class="benefits-hint">{{ item.hint }}</text>
 					</view>
 					<i>...</i>
 				</button>
@@ -105,7 +104,6 @@ export default {
 		{
 			icon: 'benefits',
 			text: '官方羊毛',
-			hint: '红包、打车券',
 			operation: () => {
 				reportBenefit('entry_click', 'profile')
 				uni.navigateTo({ url: 'My/Benefits' })
@@ -270,12 +268,6 @@ export default {
 			}
 		}
 	}
-}
-
-.benefits-hint {
-	align-self: center;
-	font-size: 12px;
-	color: #a55231;
 }
 
 button:first-child {
