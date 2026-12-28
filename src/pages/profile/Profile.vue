@@ -5,8 +5,7 @@
 				<my-welcome></my-welcome>
 			</view>
 			<view class="m-5 animation-slide-bottom depth-2">
-				<button v-for="(item, index) of list" :key="index" class="flex bg-white py-1" :open-type="item.icon === 'benefits' ? '' : item.icon"
-					:id="item.icon === 'benefits' ? 'benefits-entry' : ''"
+				<button v-for="(item, index) of list" :key="index" class="flex bg-white py-1" :open-type="item.icon"
 					@tap="open(item.operation)">
 					<view class="w-1 px hg flex-row j-sb">
 						<view class="flex-row h-1 a-center">
@@ -37,7 +36,6 @@ import {
 	reactive,
 	onMounted
 } from 'vue'
-import { reportBenefit } from '@/utils/benefitAnalytics'
 import MyWelcome from '@/components/content/profile/my/MyWelcome.vue'
 import {
 	getStorageSync
@@ -100,14 +98,6 @@ export default {
 			icon: 'account',
 			text: '用户信息与数据管理',
 			operation: openAccount,
-		},
-		{
-			icon: 'benefits',
-			text: '福利羊毛',
-			operation: () => {
-				reportBenefit('entry_click', 'profile')
-				uni.navigateTo({ url: 'My/Benefits' })
-			},
 		},
 		// {
 		//   icon: "personal",
@@ -183,45 +173,7 @@ export default {
 		MyWelcome,
 		WatchButton
 	},
-	onShow() {
-		this.entryVisible = true
-		this.observeEntry()
-	},
-	onReady() {
-		this.entryReady = true
-		this.observeEntry()
-	},
-	onHide() {
-		this.entryVisible = false
-		this.stopEntryObserver()
-	},
-	onUnload() {
-		this.entryVisible = false
-		this.stopEntryObserver()
-	},
-	watch: {
-		isLogin(loggedIn) {
-			if (loggedIn) this.$nextTick(() => this.observeEntry())
-			else this.stopEntryObserver()
-		}
-	},
 	methods: {
-		observeEntry() {
-			// #ifdef MP-WEIXIN
-			if (!this.entryReady || !this.entryVisible || !this.isLogin || this.entryObserver) return
-			const observer = uni.createIntersectionObserver(this, { thresholds: [0, 0.5] })
-			this.entryObserver = observer
-			observer.relativeToViewport().observe('#benefits-entry', result => {
-				if (this.entryObserver !== observer || result.intersectionRatio < 0.5) return
-				this.stopEntryObserver()
-				reportBenefit('entry_show', 'profile')
-			})
-			// #endif
-		},
-		stopEntryObserver() {
-			if (this.entryObserver) this.entryObserver.disconnect()
-			this.entryObserver = null
-		},
 		/**
 		 * 切换角色，提供给子组件修改角色信息
 		 * login 页面会同步修改该状态
