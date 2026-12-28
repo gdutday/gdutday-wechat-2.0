@@ -1,4 +1,5 @@
 {
+  "lazyCodeLoading": "requiredComponents",
   "pages": [
     {
       "path": "pages/schedule/Schedule",
@@ -17,24 +18,6 @@
     },
     {
       "path": "pages/remark/Remark",
-      "style": {}
-    },
-    {
-      "path": "pages/profile/Login",
-      "style": {
-        "disableScroll": true
-      }
-    },
-    {
-      "path": "pages/schedule/ScheduleAdminInsertClass/index",
-      "style": {}
-    },
-    {
-      "path": "pages/login-v2/index",
-      "style": {}
-    },
-    {
-      "path": "pages/remark/RemarkDetail",
       "style": {}
     }
   ],
@@ -133,6 +116,10 @@
           "style": {}
         },
         {
+          "path": "Benefits",
+          "style": {}
+        },
+        {
           "path": "MyFeedback",
           "style": {}
         },
@@ -159,6 +146,33 @@
       "pages": [
         {
           "path": "FilterGrade",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "pages/schedule/ScheduleAdminInsertClass",
+      "pages": [
+        {
+          "path": "index",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "pages/login-v2",
+      "pages": [
+        {
+          "path": "index",
+          "style": {}
+        }
+      ]
+    },
+    {
+      "root": "pages/remarkDetail",
+      "pages": [
+        {
+          "path": "index",
           "style": {}
         }
       ]

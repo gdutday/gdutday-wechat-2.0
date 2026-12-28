@@ -304,13 +304,13 @@ export default {
 
     const openDetail = course => {
       uni.navigateTo({
-        url: `/pages/remark/RemarkDetail?courseKey=${encodeURIComponent(course.courseKey)}`,
+        url: `/pages/remarkDetail/index?courseKey=${encodeURIComponent(course.courseKey)}`,
       })
     }
 
     const openDetailWithTimeGroup = item => {
       uni.navigateTo({
-        url: `/pages/remark/RemarkDetail?courseKey=${encodeURIComponent(item.courseKey)}&timeGroupKey=${encodeURIComponent(item.timeGroupKey)}`,
+        url: `/pages/remarkDetail/index?courseKey=${encodeURIComponent(item.courseKey)}&timeGroupKey=${encodeURIComponent(item.timeGroupKey)}`,
       })
     }
 

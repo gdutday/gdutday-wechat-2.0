@@ -175,7 +175,7 @@ export default {
       if (!course) return
 
       uni.navigateTo({
-        url: `/pages/remark/RemarkDetail?courseKey=${encodeURIComponent(courseKey.value)}&timeGroupKey=${encodeURIComponent(timeGroupKey.value)}`,
+        url: `/pages/remarkDetail/index?courseKey=${encodeURIComponent(courseKey.value)}&timeGroupKey=${encodeURIComponent(timeGroupKey.value)}`,
         success: () => {
           close(true)
         }
