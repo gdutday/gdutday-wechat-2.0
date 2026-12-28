@@ -27,7 +27,11 @@
     <view v-if="currentOffer.appId" class="coupon-action">
       <button class="claim" @tap="openCoupon">去美团领外卖券</button>
     </view>
-    <view class="notice">通过本页领取或下单，我们可能获得推广奖励。适用门店、使用门槛和有效期以活动页为准。</view>
+    <view class="notice">
+      <view>你享优惠，我们也可能获得一份推广奖励。</view>
+      <view>互利互惠，感谢你对 GDUTDay 的支持 ❤️</view>
+    </view>
+    <view class="notice">具体优惠及使用规则以活动页面为准。</view>
   </view>
 </template>
 
@@ -172,8 +176,6 @@ export default {
   font-size: 24rpx;
   line-height: 1.5;
   margin: 16rpx 32rpx 0;
-}
-.tip {
   text-align: center;
 }
 .coupon-action {
